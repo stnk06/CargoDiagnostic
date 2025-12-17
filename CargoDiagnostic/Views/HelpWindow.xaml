@@ -1,0 +1,136 @@
+﻿<Window x:Class="CargoDiagnostic.Views.HelpWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Руководство пользователя" Height="800" Width="900"
+        WindowStartupLocation="CenterScreen"
+        Style="{DynamicResource MaterialDesignWindow}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <materialDesign:ColorZone Mode="PrimaryMid" Padding="16" Effect="{DynamicResource MaterialDesignShadowDepth2}">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Click="CloseButton_Click" Style="{DynamicResource MaterialDesignToolForegroundButton}">
+                    <materialDesign:PackIcon Kind="Close" />
+                </Button>
+                <StackPanel Orientation="Horizontal">
+                    <materialDesign:PackIcon Kind="HelpCircleOutline" VerticalAlignment="Center" Margin="0,0,10,0" Width="24" Height="24"/>
+                    <TextBlock Text="Руководство пользователя" VerticalAlignment="Center" Style="{DynamicResource MaterialDesignHeadline6TextBlock}"/>
+                </StackPanel>
+            </DockPanel>
+        </materialDesign:ColorZone>
+
+        <FlowDocumentScrollViewer Grid.Row="1" Margin="10">
+            <FlowDocument FontFamily="Segoe UI" FontSize="14" TextAlignment="Left">
+                <Paragraph FontSize="24" FontWeight="Bold" Foreground="{DynamicResource PrimaryOrangeBrush}">
+                    Руководство пользователя системы Cargo Diagnostic
+                </Paragraph>
+
+                <Paragraph FontSize="18" FontWeight="Bold" Margin="0,10,0,5">1. Назначение программы</Paragraph>
+                <Paragraph>
+                    Программа предназначена для автоматизации учёта заявок на диагностику грузовых автомобилей в компании ООО ЦДС «КИРАТРАНС».
+                    Система используется сотрудниками технической службы: механиками, диспетчерами, руководителями.
+                </Paragraph>
+
+                <Paragraph FontSize="18" FontWeight="Bold" Margin="0,10,0,5">2. Начало работы</Paragraph>
+                <List MarkerStyle="Decimal">
+                    <ListItem>
+                        <Paragraph>
+                            <Bold>Запуск:</Bold> Откройте приложение двойным кликом по иконке.
+                        </Paragraph>
+                    </ListItem>
+                    <ListItem>
+                        <Paragraph>
+                            <Bold>Авторизация:</Bold> Введите имя сотрудника (например, "Иван") и номер телефона. Нажмите «Войти в систему».
+                        </Paragraph>
+                    </ListItem>
+                </List>
+
+                <Paragraph FontSize="18" FontWeight="Bold" Margin="0,10,0,5">3. Работа с заявками</Paragraph>
+                <Paragraph>
+                    В разделе
+                    <Bold>«Все заявки»</Bold> отображается список текущих работ.
+                </Paragraph>
+                <List MarkerStyle="Disc">
+                    <ListItem>
+                        <Paragraph>
+                            <Bold>Создание:</Bold> Нажмите кнопку «Создать заявку» в меню слева. Заполните данные об автомобиле (марка, VIN, гос. номер), прицепе, клиенте и выберите мастера.
+                        </Paragraph>
+                    </ListItem>
+                    <ListItem>
+                        <Paragraph>
+                            <Bold>Поиск и фильтры:</Bold> Используйте поле поиска по гос. номеру или фамилии. Фильтры сверху позволяют отобрать заявки по Статусу или Мастеру.
+                        </Paragraph>
+                    </ListItem>
+                    <ListItem>
+                        <Paragraph>
+                            <Bold>Редактирование:</Bold> Нажмите кнопку с карандашом в строке заявки для изменения данных.
+                        </Paragraph>
+                    </ListItem>
+                    <ListItem>
+                        <Paragraph>
+                            <Bold>Смена статуса:</Bold> Раскройте подробности заявки (стрелочка слева) и выберите новый статус в выпадающем списке, затем нажмите «Сохранить статус».
+                        </Paragraph>
+                    </ListItem>
+                </List>
+
+                <Paragraph FontSize="18" FontWeight="Bold" Margin="0,10,0,5">4. Работа со справочниками</Paragraph>
+                <Paragraph>
+                    Раздел
+                    <Bold>«Справочники»</Bold> позволяет управлять базой данных:
+                </Paragraph>
+                <List MarkerStyle="Circle">
+                    <ListItem>
+                        <Paragraph>Добавлять и удалять сотрудников.</Paragraph>
+                    </ListItem>
+                    <ListItem>
+                        <Paragraph>Вести базу клиентов.</Paragraph>
+                    </ListItem>
+                    <ListItem>
+                        <Paragraph>Редактировать типы кузовов и прицепов.</Paragraph>
+                    </ListItem>
+                    <ListItem>
+                        <Paragraph>Управлять списком автомобилей и прицепов.</Paragraph>
+                    </ListItem>
+                </List>
+                <Paragraph FontStyle="Italic">Внимание! При удалении типов техники, используемых в заказах, система может запросить подтверждение каскадного удаления.</Paragraph>
+
+                <Paragraph FontSize="18" FontWeight="Bold" Margin="0,10,0,5">5. Отчеты</Paragraph>
+                <Paragraph>
+                    В разделе
+                    <Bold>«Отчеты»</Bold> можно просматривать статистику и выгружать данные в PDF:
+                </Paragraph>
+                <List MarkerStyle="Box">
+                    <ListItem>
+                        <Paragraph>
+                            <Bold>Сводка:</Bold> Общее количество заявок, активные и завершенные работы.
+                        </Paragraph>
+                    </ListItem>
+                    <ListItem>
+                        <Paragraph>
+                            <Bold>Персонал:</Bold> KPI сотрудников, количество выполненных заказов.
+                        </Paragraph>
+                    </ListItem>
+                    <ListItem>
+                        <Paragraph>
+                            <Bold>Производители:</Bold> Статистика по маркам автомобилей и прицепов.
+                        </Paragraph>
+                    </ListItem>
+                </List>
+
+                <Paragraph FontSize="18" FontWeight="Bold" Margin="0,10,0,5">6. Решение проблем</Paragraph>
+                <Paragraph>
+                    При ошибках "Сотрудник не найден" проверьте правильность ввода имени и телефона. Если возникает ошибка подключения к базе данных, обратитесь к системному администратору.
+                </Paragraph>
+
+                <Paragraph Margin="0,20,0,0" Foreground="Gray" TextAlignment="Center">
+                    Cargo Diagnostic CRM © 2025
+                </Paragraph>
+            </FlowDocument>
+        </FlowDocumentScrollViewer>
+    </Grid>
+</Window>

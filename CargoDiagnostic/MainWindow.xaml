@@ -1,0 +1,251 @@
+﻿<Window x:Class="CargoDiagnostic.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:viewmodels="clr-namespace:CargoDiagnostic.ViewModels"
+        xmlns:views="clr-namespace:CargoDiagnostic.Views"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        d:DataContext="{d:DesignInstance Type=viewmodels:MainViewModel}"
+        mc:Ignorable="d"
+        Title="Cargo Diagnostic CRM" 
+        Height="768" Width="1366"
+        MinHeight="600" MinWidth="900" 
+        WindowState="Maximized"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="{DynamicResource MaterialDesignFont}"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        TextElement.FontWeight="Regular"
+        TextElement.FontSize="13"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="Auto"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        Background="{DynamicResource MaterialDesignPaper}">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="60"  
+                      ResizeBorderThickness="5" 
+                      CornerRadius="0" 
+                      GlassFrameThickness="0"
+                      UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+
+    <!-- ИСПРАВЛЕНО: Добавлен InputBinding для F1 -->
+    <Window.InputBindings>
+        <KeyBinding Key="F1" Command="{Binding OpenHelpCommand}"/>
+    </Window.InputBindings>
+
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type viewmodels:OrdersViewModel}">
+            <views:OrdersView Style="{DynamicResource FadeInContentStyle}"/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewmodels:OrderEditorViewModel}">
+            <views:OrderEditorView Style="{DynamicResource FadeInContentStyle}"/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewmodels:ReportsViewModel}">
+            <views:ReportsView Style="{DynamicResource FadeInContentStyle}"/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewmodels:DictionariesViewModel}">
+            <views:DictionariesView Style="{DynamicResource FadeInContentStyle}"/>
+        </DataTemplate>
+
+        <Style x:Key="SidebarRadioButtonStyle" TargetType="RadioButton">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="Padding" Value="25,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="10,2"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Border" 
+                                Background="{TemplateBinding Background}" 
+                                CornerRadius="8">
+                            <Grid TextElement.Foreground="{TemplateBinding Foreground}">
+                                <Border x:Name="ActiveIndicator" 
+                                        HorizontalAlignment="Left" 
+                                        Width="4" Height="24" 
+                                        CornerRadius="2" 
+                                        Background="{DynamicResource PrimaryOrangeBrush}" 
+                                        Visibility="Collapsed"
+                                        Margin="6,0,0,0"/>
+                                <ContentPresenter x:Name="Content"
+                                                  HorizontalAlignment="Left" 
+                                                  VerticalAlignment="Center" 
+                                                  Margin="{TemplateBinding Padding}"
+                                                  TextElement.Foreground="{TemplateBinding Foreground}"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Border" Property="Background" Value="#20FFFFFF"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Border" Property="Background" Value="White"/>
+                                <Setter Property="Foreground" Value="{DynamicResource PrimaryOrangeBrush}"/>
+                                <Setter TargetName="Content" Property="TextElement.Foreground" Value="{DynamicResource PrimaryOrangeBrush}"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                <Setter TargetName="ActiveIndicator" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="Border" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect ShadowDepth="1" BlurRadius="5" Opacity="0.15" Direction="270"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsChecked" Value="True"/>
+                                    <Condition Property="IsMouseOver" Value="True"/>
+                                </MultiTrigger.Conditions>
+                                <Setter TargetName="Border" Property="Background" Value="#F5F5F5"/>
+                                <Setter Property="Foreground" Value="{DynamicResource PrimaryOrangeBrush}"/>
+                                <Setter TargetName="Content" Property="TextElement.Foreground" Value="{DynamicResource PrimaryOrangeBrush}"/>
+                            </MultiTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="WindowButtonStyle" TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatButton}">
+            <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+            <Setter Property="Foreground" Value="#666"/>
+            <Setter Property="Width" Value="46"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="VerticalAlignment" Value="Top"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#E0E0E0"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="CloseWindowButtonStyle" TargetType="Button" BasedOn="{StaticResource WindowButtonStyle}">
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#E81123"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="{DynamicResource PrimaryOrangeBrush}" WindowChrome.IsHitTestVisibleInChrome="True">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Margin="0,30,0,40">
+                    <Border Width="70" Height="70" CornerRadius="35" Background="White" HorizontalAlignment="Center" Effect="{DynamicResource MaterialDesignShadowDepth2}">
+                        <materialDesign:PackIcon Kind="TruckFast" Width="40" Height="40" Foreground="{DynamicResource PrimaryOrangeBrush}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="Cargo Diagnostic" Foreground="White" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,15,0,0"/>
+                    <TextBlock Text="CRM System" Foreground="#E0E0E0" FontSize="13" HorizontalAlignment="Center" Opacity="0.8"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1">
+                    <RadioButton Style="{StaticResource SidebarRadioButtonStyle}" IsChecked="{Binding IsOrdersSelected, Mode=OneWay}" Command="{Binding NavigateCommand}" CommandParameter="Orders">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="FormatListBulleted" Width="22" Height="22" Margin="0,0,15,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Все заявки" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </RadioButton>
+
+                    <RadioButton Style="{StaticResource SidebarRadioButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="Create">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="PlusBoxOutline" Width="22" Height="22" Margin="0,0,15,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Создать заявку" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </RadioButton>
+
+                    <RadioButton Style="{StaticResource SidebarRadioButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="Dictionaries">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="BookCogOutline" Width="22" Height="22" Margin="0,0,15,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Справочники" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </RadioButton>
+
+                    <RadioButton Style="{StaticResource SidebarRadioButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="Reports">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="ChartBoxOutline" Width="22" Height="22" Margin="0,0,15,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Отчеты" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </RadioButton>
+                </StackPanel>
+
+                <StackPanel Grid.Row="2" Margin="0,0,0,20">
+                    <!-- ИСПРАВЛЕНО: Добавлена кнопка "Справка" внизу -->
+                    <Button Command="{Binding OpenHelpCommand}" Style="{StaticResource MaterialDesignFlatButton}" Foreground="White" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="25,10" Height="54" Opacity="0.8">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="HelpCircleOutline" Margin="0,0,15,0"/>
+                            <TextBlock Text="Справка (F1)"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Command="{Binding LogoutCommand}" Style="{StaticResource MaterialDesignFlatButton}" Foreground="White" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="25,10" Height="54">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Logout" Margin="0,0,15,0"/>
+                            <TextBlock Text="Выйти из системы"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1" Background="{DynamicResource LightGrayBackgroundBrush}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Height="60" Background="White">
+                <Grid.Effect>
+                    <DropShadowEffect BlurRadius="15" ShadowDepth="2" Direction="270" Opacity="0.05" Color="#000"/>
+                </Grid.Effect>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="30,0">
+                    <TextBlock Text="{Binding PageTitle}" FontSize="24" FontWeight="SemiBold" Foreground="{DynamicResource DarkGrayTextBrush}" VerticalAlignment="Center"/>
+                    <Border Width="1" Height="24" Background="#DDD" Margin="20,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                    <Button Style="{StaticResource WindowButtonStyle}" Click="BtnMinimize_Click" ToolTip="Свернуть">
+                        <materialDesign:PackIcon Kind="WindowMinimize" Width="12"/>
+                    </Button>
+                    <Button Style="{StaticResource WindowButtonStyle}" Click="BtnMaximize_Click" ToolTip="Развернуть">
+                        <materialDesign:PackIcon Kind="{Binding MaximizeIconKind, RelativeSource={RelativeSource AncestorType=Window}}" Width="12"/>
+                    </Button>
+                    <Button Style="{StaticResource CloseWindowButtonStyle}" Click="BtnClose_Click" ToolTip="Закрыть">
+                        <materialDesign:PackIcon Kind="WindowClose" Width="12"/>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <ContentControl Grid.Row="1" 
+                            Content="{Binding CurrentViewModel}" 
+                            Margin="0"/>
+        </Grid>
+    </Grid>
+</Window>

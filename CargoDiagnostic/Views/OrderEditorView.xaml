@@ -1,0 +1,243 @@
+﻿<UserControl x:Class="CargoDiagnostic.Views.OrderEditorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+             xmlns:viewmodels="clr-namespace:CargoDiagnostic.ViewModels"
+             xmlns:helpers="clr-namespace:CargoDiagnostic.Helpers"
+             d:DataContext="{d:DesignInstance Type=viewmodels:OrderEditorViewModel}"
+             mc:Ignorable="d" 
+             d:DesignHeight="900" d:DesignWidth="800">
+
+    <Grid Background="{DynamicResource AppBackgroundBrush}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid Margin="24">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <materialDesign:Card Grid.Row="0" Margin="0,0,0,24" Padding="20" UniformCornerRadius="8" Background="{DynamicResource SurfaceBrush}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                            <materialDesign:PackIcon Kind="Truck" Width="24" Height="24" Foreground="{DynamicResource PrimaryOrangeBrush}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <TextBlock Text="Данные автомобиля" Style="{DynamicResource MaterialDesignHeadline6TextBlock}" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <ComboBox Style="{DynamicResource MaterialDesignFilledComboBox}"
+                                  materialDesign:HintAssist.Hint="Поиск авто (VIN, номер, марка)"
+                                  IsEditable="True"
+                                  IsTextSearchEnabled="True"
+                                  TextSearch.TextPath="NumPlate"
+                                  ItemsSource="{Binding ExistingCars}"
+                                  Margin="0,0,0,24"
+                                  materialDesign:TextFieldAssist.TextFieldCornerRadius="6"
+                                  PreviewMouseWheel="ComboBox_PreviewMouseWheel">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="SelectionChanged">
+                                    <i:InvokeCommandAction Command="{Binding SelectExistingCarCommand}" 
+                                                           CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=ComboBox}, Path=SelectedItem}"/>
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding NumPlate}" FontWeight="Bold" Width="100"/>
+                                        <TextBlock Text="{Binding Brand}" Width="120"/>
+                                        <TextBlock Text="{Binding Vin}" Foreground="Gray"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="16"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBox Grid.Row="0" Grid.Column="0" Style="{DynamicResource AppTextBoxStyle}" materialDesign:HintAssist.Hint="Марка (Brand)" Text="{Binding CurrentOrder.Car.Brand}"/>
+                            <TextBox Grid.Row="0" Grid.Column="2" Style="{DynamicResource AppTextBoxStyle}" materialDesign:HintAssist.Hint="Модель" Text="{Binding CurrentOrder.Car.Model}"/>
+
+                            <TextBox Grid.Row="1" Grid.Column="0" Style="{DynamicResource AppTextBoxStyle}" materialDesign:HintAssist.Hint="Год выпуска" Text="{Binding CurrentOrder.Car.Year}"/>
+                            <ComboBox Grid.Row="1" Grid.Column="2" Style="{DynamicResource MaterialDesignOutlinedComboBox}" materialDesign:HintAssist.Hint="Тип кузова" ItemsSource="{Binding CarTypes}" DisplayMemberPath="Title" SelectedValuePath="Id" SelectedValue="{Binding CurrentOrder.Car.TypeCarId}" Height="50" Padding="10" Margin="0,0,0,15" PreviewMouseWheel="ComboBox_PreviewMouseWheel"/>
+
+                            <TextBox Grid.Row="2" Grid.Column="0" Style="{DynamicResource AppTextBoxStyle}" materialDesign:HintAssist.Hint="VIN" Text="{Binding CurrentOrder.Car.Vin}">
+                                <i:Interaction.Behaviors>
+                                    <helpers:VinInputBehavior/>
+                                </i:Interaction.Behaviors>
+                            </TextBox>
+
+                            <TextBox Grid.Row="2" Grid.Column="2" Style="{DynamicResource AppTextBoxStyle}" materialDesign:HintAssist.Hint="А000АА000 / АА0000000" Text="{Binding CurrentOrder.Car.NumPlate}">
+                                <i:Interaction.Behaviors>
+                                    <helpers:PlateInputBehavior/>
+                                </i:Interaction.Behaviors>
+                            </TextBox>
+                        </Grid>
+                    </StackPanel>
+                </materialDesign:Card>
+
+                <materialDesign:Card Grid.Row="1" Margin="0,0,0,24" Padding="20" UniformCornerRadius="8" Background="{DynamicResource SurfaceBrush}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                            <materialDesign:PackIcon Kind="TruckTrailer" Width="24" Height="24" Foreground="{DynamicResource PrimaryOrangeBrush}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <TextBlock Text="Данные прицепа" Style="{DynamicResource MaterialDesignHeadline6TextBlock}" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <ComboBox Style="{DynamicResource MaterialDesignFilledComboBox}"
+                                  materialDesign:HintAssist.Hint="Поиск прицепа (номер, VIN)"
+                                  IsEditable="True"
+                                  IsTextSearchEnabled="True"
+                                  TextSearch.TextPath="NumPlate"
+                                  ItemsSource="{Binding ExistingTrailers}"
+                                  Margin="0,0,0,24"
+                                  materialDesign:TextFieldAssist.TextFieldCornerRadius="6"
+                                  PreviewMouseWheel="ComboBox_PreviewMouseWheel">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="SelectionChanged">
+                                    <i:InvokeCommandAction Command="{Binding SelectExistingTrailerCommand}" 
+                                                           CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=ComboBox}, Path=SelectedItem}"/>
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding NumPlate}" FontWeight="Bold" Width="100"/>
+                                        <TextBlock Text="{Binding Brand}" Width="120"/>
+                                        <TextBlock Text="{Binding Vin}" Foreground="Gray"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="16"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBox Grid.Row="0" Grid.Column="0" Style="{DynamicResource AppTextBoxStyle}" materialDesign:HintAssist.Hint="Марка прицепа" Text="{Binding CurrentOrder.Trailer.Brand}"/>
+                            <ComboBox Grid.Row="0" Grid.Column="2" Style="{DynamicResource MaterialDesignOutlinedComboBox}" materialDesign:HintAssist.Hint="Тип прицепа" ItemsSource="{Binding TrailerTypes}" DisplayMemberPath="Title" SelectedValuePath="Id" SelectedValue="{Binding CurrentOrder.Trailer.TypeTrailerId}" Height="50" Padding="10" Margin="0,0,0,15" PreviewMouseWheel="ComboBox_PreviewMouseWheel"/>
+
+                            <TextBox Grid.Row="1" Grid.Column="0" Style="{DynamicResource AppTextBoxStyle}" materialDesign:HintAssist.Hint="VIN" Text="{Binding CurrentOrder.Trailer.Vin}">
+                                <i:Interaction.Behaviors>
+                                    <helpers:VinInputBehavior/>
+                                </i:Interaction.Behaviors>
+                            </TextBox>
+                            <TextBox Grid.Row="1" Grid.Column="2" Style="{DynamicResource AppTextBoxStyle}" materialDesign:HintAssist.Hint="А000АА000 / АА0000000" Text="{Binding CurrentOrder.Trailer.NumPlate}">
+                                <i:Interaction.Behaviors>
+                                    <helpers:PlateInputBehavior/>
+                                </i:Interaction.Behaviors>
+                            </TextBox>
+                        </Grid>
+                    </StackPanel>
+                </materialDesign:Card>
+
+                <materialDesign:Card Grid.Row="2" Margin="0,0,0,24" Padding="20" UniformCornerRadius="8" Background="{DynamicResource SurfaceBrush}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                            <materialDesign:PackIcon Kind="AccountDetails" Width="24" Height="24" Foreground="{DynamicResource PrimaryOrangeBrush}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <TextBlock Text="Клиент и детали работ" Style="{DynamicResource MaterialDesignHeadline6TextBlock}" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <ComboBox Style="{DynamicResource MaterialDesignFilledComboBox}"
+                                  materialDesign:HintAssist.Hint="Поиск клиента (Фамилия, телефон)"
+                                  IsEditable="True"
+                                  IsTextSearchEnabled="True"
+                                  TextSearch.TextPath="FullName"
+                                  ItemsSource="{Binding ExistingClients}"
+                                  Margin="0,0,0,24"
+                                  materialDesign:TextFieldAssist.TextFieldCornerRadius="6"
+                                  PreviewMouseWheel="ComboBox_PreviewMouseWheel">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="SelectionChanged">
+                                    <i:InvokeCommandAction Command="{Binding SelectExistingClientCommand}" 
+                                                           CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=ComboBox}, Path=SelectedItem}"/>
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding FullName}" FontWeight="Bold" Width="150"/>
+                                        <TextBlock Text="{Binding Phone}" Foreground="Gray"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="16"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBox Grid.Row="0" Grid.Column="0" Style="{DynamicResource AppTextBoxStyle}" materialDesign:HintAssist.Hint="Фамилия клиент" Text="{Binding CurrentOrder.Client.LastName}">
+                                <i:Interaction.Behaviors>
+                                    <helpers:LettersOnlyInputBehavior/>
+                                </i:Interaction.Behaviors>
+                            </TextBox>
+
+                            <TextBox Grid.Row="0" Grid.Column="2" Style="{DynamicResource AppTextBoxStyle}" materialDesign:HintAssist.Hint="Имя клиента" Text="{Binding CurrentOrder.Client.FirstName}">
+                                <i:Interaction.Behaviors>
+                                    <helpers:LettersOnlyInputBehavior/>
+                                </i:Interaction.Behaviors>
+                            </TextBox>
+
+                            <TextBox Grid.Row="1" Grid.Column="0" Style="{DynamicResource AppTextBoxStyle}" materialDesign:HintAssist.Hint="Телефон +7(999)8887766" Text="{Binding CurrentOrder.Client.Phone}">
+                                <i:Interaction.Behaviors>
+                                    <helpers:PhoneNumberBehavior/>
+                                </i:Interaction.Behaviors>
+                            </TextBox>
+
+                            <ComboBox Grid.Row="1" Grid.Column="2" 
+                                      Style="{DynamicResource MaterialDesignOutlinedComboBox}"
+                                      materialDesign:HintAssist.Hint="Назначить мастера"
+                                      ItemsSource="{Binding Workers}"
+                                      DisplayMemberPath="FullName"
+                                      SelectedValuePath="Id"
+                                      SelectedValue="{Binding CurrentOrder.WorkerId}"
+                                      Height="50" Padding="10" Margin="0,0,0,15"
+                                      PreviewMouseWheel="ComboBox_PreviewMouseWheel"/>
+
+                            <TextBox Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3"
+                                     Style="{DynamicResource AppTextBoxStyle}"
+                                     materialDesign:HintAssist.Hint="Комментарий к заказу / Описание проблемы"
+                                     Text="{Binding CurrentOrder.Comment}"
+                                     Height="80" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                                     TextWrapping="Wrap"/>
+                        </Grid>
+                    </StackPanel>
+                </materialDesign:Card>
+
+                <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,24">
+                    <Button Content="Отмена" Style="{DynamicResource MaterialDesignFlatButton}" Command="{Binding CancelCommand}" Height="50" Width="120" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,16,0"/>
+                    <Button Content="СОХРАНИТЬ ЗАЯВКУ" Style="{DynamicResource PrimaryButtonStyle}" Command="{Binding SaveCommand}" Height="50" Width="200"/>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+        <Grid Background="#7FFFFFFF" Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <ProgressBar Style="{DynamicResource AppProgressBarStyle}" IsIndeterminate="True"/>
+        </Grid>
+    </Grid>
+</UserControl>
